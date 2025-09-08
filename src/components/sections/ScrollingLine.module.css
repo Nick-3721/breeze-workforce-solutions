@@ -1,0 +1,12 @@
+.carousel_container {
+  display: flex;
+  white-space: nowrap;
+}
+
+.carousel_item {
+  flex: 0 0 auto; /* prevent shrinking */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 0;
+}

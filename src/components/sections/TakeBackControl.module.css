@@ -1,0 +1,20 @@
+.take_back_control_section {
+  margin-top: 4rem;
+  margin-bottom: 13rem;
+}
+
+.scroller_container {
+  margin-top: 4rem;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.waves_container {
+  position: relative;
+  width: 30%;
+  margin: 50px auto;
+  border-radius: 500px;
+  height: 100px; 
+  overflow: hidden;
+  border: 1px solid rgb(255, 196, 0);
+}

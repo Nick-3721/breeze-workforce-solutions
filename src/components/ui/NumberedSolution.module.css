@@ -1,0 +1,79 @@
+.solution_container {
+  background-color: var(--color-dark-blue);
+  color: var(--color-beige);
+  padding: 2rem 0;
+  position: relative; 
+  border-top: 1px solid var(--color-beige);
+  border-bottom: 1px solid var(--color-beige);
+  margin-bottom: -1px;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+p {
+  margin: 0;
+  padding: 0;
+}
+
+.solution_grid {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+  text-align: left;
+  padding: 1rem 0;
+  position: relative; 
+  z-index: 1; 
+}
+
+.number_column {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.number {
+  font-weight: 900;
+  font-size: 6rem;
+  margin: 0;
+  width: fit-content;
+  margin-right: auto;
+}
+
+.title {
+  margin: 0 0 0.3rem 0;
+  line-height: normal;
+}
+
+.text {
+  margin: 0;
+}
+
+
+.hover_image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0; 
+  opacity: 1;
+  /* filter: blur(2px); */
+}
+.image1 {
+  object-position: center 70%; /* Pushes image down, showing more of the top */
+}
+.image2 {
+  object-position: center center; /* Default centering */
+}
+.image3 {
+  object-position: center 30%; /* Pushes image up, showing more of the bottom */
+}
+.image4 {
+  object-position: center top; /* Aligns to the very top */
+}
+.image5 {
+  object-position: center bottom; /* Aligns to the very bottom */
+}

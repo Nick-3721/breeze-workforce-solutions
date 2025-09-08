@@ -1,0 +1,8 @@
+.number_counter {
+  font-size: 3rem;
+  font-weight: 700;
+  font-size: 4.5rem;
+  color: var(--primary-color);
+  margin: 1rem 0;
+  line-height: 1;
+}

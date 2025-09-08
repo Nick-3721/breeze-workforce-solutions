@@ -1,0 +1,16 @@
+.paragraph {
+  font-size: 2rem;
+  display: flex;
+  line-height: 1.4;
+  flex-wrap: wrap;
+  
+  .word {
+    margin-right: 0.6rem;
+    position: relative;
+  }
+  .shadow {
+    position: absolute;
+    opacity: 0.1;
+  }
+
+}

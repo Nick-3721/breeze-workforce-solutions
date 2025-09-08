@@ -1,0 +1,129 @@
+.sticky_nav {
+  width: fit-content;
+  margin: 2rem auto;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  background: rgba(94, 189, 221, 0.07);
+  padding: 0.5rem;
+  isolation: isolate;
+  position: relative;
+  color: var(--dark-blue);
+
+  border-radius: 3rem;
+
+  anchor-name: --hovered-link;
+
+  li:hover {
+    anchor-name: --hovered-link;
+  }
+  /* li:hover a {
+    color: var(--color-dark-blue);
+  } */
+
+  &::before,
+  &::after {
+    content: "";
+    content: "";
+    position: absolute;
+    top: calc(anchor(bottom) - 10px);
+    left: calc(anchor(left) + 1rem);
+    right: calc(anchor(right) + 1rem);
+    bottom: calc(anchor(bottom) + 5px);
+    border-radius: 3rem;
+
+    position-anchor: --hovered-link;
+
+    transition: 500ms
+      linear(
+        0,
+        0.029 1.6%,
+        0.123 3.5%,
+        0.651 10.6%,
+        0.862 14.1%,
+        1.002 17.7%,
+        1.046 19.6%,
+        1.074 21.6%,
+        1.087 23.9%,
+        1.086 26.6%,
+        1.014 38.5%,
+        0.994 46.3%,
+        1
+      );
+  }
+
+  &::before {
+    z-index: -1;
+
+    background-color: rgba(0, 10, 24, 0.5);
+
+  }
+
+  &::after {
+    z-index: -2;
+    background-attachment: fixed;
+  }
+
+  &:has(a:hover)::before,
+  &:has(a:hover)::after {
+    top: anchor(top);
+    left: anchor(left);
+    right: anchor(right);
+    bottom: anchor(bottom);
+
+    /* @supports (corner-shape: squircle) {
+      corner-shape: squircle;
+      border-radius: 50%;
+    } */
+  }
+
+  &:has(li:first-of-type a:hover)::before,
+  &:has(li:first-of-type a:hover)::after {
+    /* @supports (corner-shape: squircle) {
+      border-radius: 3rem;
+      border-radius: 32px 50% 50% 32px;
+    } */
+  }
+
+  &:has(li:last-of-type a:hover)::before,
+  &:has(li:last-of-type a:hover)::after {
+    /* @supports (corner-shape: squircle) {
+      border-radius: 3rem;
+      border-radius: 50% 32px 32px 50%;
+    } */
+  }
+
+  /* @supports (corner-shape: squircle) {
+    border-radius: 3rem;
+    corner-shape: squircle;
+  } */
+
+  > ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    display: flex;
+  }
+
+  a {
+    display: block;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    /* color: var(--color-dark-blue); */
+    color: var(--color-beige);
+  }
+}
+/* .sticky_nav > ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: flex;
+}
+
+.sticky_nav a {
+  display: block;
+  padding: 1rem;
+  text-decoration: none;
+  color: white;
+  transition: background 0.3s;
+  border-radius: 3rem;
+} */

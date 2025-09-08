@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&display=swap');
+
+:root {
+  /* Colours */
+  --color-dark-blue: #03202b;
+  --color-blue-sky: #81ddfd;
+  --color-blue-light: #b3cff0;
+  --color-yellow: #ffb606;
+  --color-yellow-light: #fff3b4;
+  --color-beige: #efe9d5;
+
+  /* Typography */
+  --raleway: "Raleway", sans-serif;
+  --font-h1: 3.25rem;   /* 52px */
+  --font-h2: 2.5rem;    /* 40px */
+  --font-h3: 1.5rem;    /* 24px */
+  --font-h4: 1.125rem;  /* 18px */
+  --font-h5: 1rem;      /* 16px */
+  --font-p: 1.125rem;   /* 18px */
+
+  /* Utility */
+  --wrapper: clamp(1.5rem, 4vw, 3rem)
+} 
+
+/* Scroller */
+html {  scroll-behavior: smooth;}
+section {  scroll-margin-top: 150px; }
+
+body {
+  font-family: var(--raleway);
+  color: var(--color-beige);
+  background-color: var(--color-dark-blue);
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}
+
+/* Utility classes */
+.italic {
+  font-style: italic;
+}
+.italic:last-child {
+  padding-right: 0.05em; 
+}
+/* .italic:first-child {
+  padding-left: 0.2em; 
+} */
+.break { display: block;}
+
+.yellow { color: var(--color-yellow);}
+.blue-sky { color: var(--color-blue-sky);}
+.blue-light { color: var(--color-blue-light);}
+.dark-blue { color: var(--color-dark-blue);}
+.beige { color: var(--color-beige);}
+
+.centered-text {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.wrapper {
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--wrapper);
+  padding-right: var(--wrapper);
+}
+
+.max-width-lg {
+  max-width: 900px;
+}
+
+.max-width-md {
+  max-width: 800px;
+}
+
+.max-width-sm {
+  max-width: 600px;
+}
+
+/* Typography */
+
+h1 {
+  font-size: var(--font-h1);
+  font-weight: 700;
+  color: var(--color-beige);
+  line-height: 1.2;
+  padding: 0 1rem;
+  margin-bottom: 2rem;
+}
+
+h2 {
+  font-size: var(--font-h2);
+  font-weight: 600;
+  color: var(--color-beige);
+  margin-bottom: 0.75rem;
+}
+
+h3 {
+  font-size: var(--font-h3);
+  font-weight: 400;
+  color: var(--color-beige);
+  margin-bottom: 0.5rem;
+}
+
+h4{
+  font-size: var(--font-h4);
+  font-weight: 400;
+  color: var(--color-beige);
+  margin-bottom: 0.5rem;
+}
+
+h5 {
+  font-size: var(--font-h5);
+  font-weight: 400;
+  color: var(--color-beige);
+  margin-bottom: 0.5rem;
+}
+
+
+p  { 
+  font-size: var(--font-p); 
+  font-weight: 400;
+  line-height: 1.6;
+  margin-bottom: 1.3rem;
+}
+
+a {
+  color: var(--color-beige);
+  text-decoration: none;
+}
+
+.nobreak {
+  white-space: nowrap;
+}
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+/*Highlight colour*/
+::-moz-selection{background-color: var(--color-yellow); color:var(--color-beige);}
+::selection{background-color: var(--color-yellow); color:var(--color-beige);}

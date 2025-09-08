@@ -1,0 +1,49 @@
+.staff_safely_section {
+  padding-top: 0;
+  padding-bottom: 6rem;
+  margin-bottom: 13rem;
+}
+
+.staff_safely_section {
+  /* background-image: url("../../assets/images/staffing-safely-bg.png"); */
+  background-color: var(--color-dark-blue);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  isolation: isolate;
+  
+  h1 {
+    margin-bottom: 1rem !important;
+  }
+}
+
+.contentWrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  /* pointer-events: none; */
+}
+
+
+.staff_safely_section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../../assets/images/staffing-safely-bg.png") center/cover no-repeat;
+  opacity: 0.1; 
+  z-index: 0;
+  
+}
+
+.staff_safely_section > *:not(.contentWrapper) {
+  position: relative; /* keeps text above image */
+  z-index: 0;
+}

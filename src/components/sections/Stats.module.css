@@ -1,0 +1,40 @@
+.scroller_container {
+  /* height: 100vh; */
+  margin: 30rem 0 5rem 0;
+}
+
+.number_container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-bottom: 40rem;
+}
+
+.stats_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Example: 3 columns */
+  gap: 1rem;
+}
+
+.stat_block {
+  width: fit-content;
+  display: flex;
+  flex-direction: column;
+}
+
+.stat1 {
+  justify-self: start; 
+  align-self: start;
+}
+
+.stat2 {
+  justify-self: center; 
+  align-items: center;
+  max-width: 50%;   /* This will be a bitch to make responsive */
+  text-align: center;
+}
+
+.stat3 {
+  justify-self: end; 
+  align-items: end;
+}

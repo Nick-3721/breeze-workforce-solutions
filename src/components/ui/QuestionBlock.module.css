@@ -1,0 +1,26 @@
+.question_block{
+  max-width: 300px;
+  align-items: center;
+  text-align: center;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  background: rgb(18 19 36 / 80%);
+  padding: 1rem;
+  color: var(--dark-blue);
+  border-radius: 1rem;
+  z-index: 3;
+}
+
+.question {
+  font-size: 22px;
+  color: var(--color-beige);
+  margin: 0;
+}
+
+/* .box {
+  background: #333;
+  padding: 1.5rem 2rem;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  will-change: transform, opacity;
+} */
