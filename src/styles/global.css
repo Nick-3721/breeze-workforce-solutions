@@ -33,6 +33,7 @@ body {
   line-height: 1.6;
   margin: 0;
   padding: 0;
+  /* font-kerning: auto; */
 }
 
 /* Utility classes */
@@ -86,7 +87,7 @@ h1 {
   font-weight: 700;
   color: var(--color-beige);
   line-height: 1.2;
-  padding: 0 1rem;
+  /* padding: 0 1rem; */
   margin-bottom: 2rem;
 }
 

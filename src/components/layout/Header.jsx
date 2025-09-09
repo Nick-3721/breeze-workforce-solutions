@@ -1,7 +1,7 @@
 
 import React from 'react';
 import styles from './Header.module.css';
-import Logo from '../../assets/Breeze-Workforce-Solutions-Logo-Full.svg';
+import Logo from '../ui/Logo';
 import Button from '../ui/Button';
 import Nav from './Nav';
 import StickyNav from './StickyNav';
@@ -15,7 +15,7 @@ export default function Header() {
 
           <div className={styles.logo_container}>
             <a className={styles.logo_link} href="/">
-              <img src={Logo} className={styles.breeze_logo} alt="Breeze Workforce Solutions Logo" />
+              <Logo className={styles.breeze_logo} />
             </a>
           </div>
 

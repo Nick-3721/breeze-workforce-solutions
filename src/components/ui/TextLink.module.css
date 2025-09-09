@@ -1,0 +1,64 @@
+.link{
+ overflow-x: hidden;  
+ overflow-y: visible;
+}
+
+.link_wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  padding: 0.1rem 0;
+}
+
+.arrow_wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 0.5rem;
+  transition: transform 0.2s ease-in-out;
+}
+
+.arrow {
+  width: 0.75rem;
+  height: 0.75rem;
+  fill: var(--color-beige);
+}
+
+.link_text {
+  color: var(--color-beige);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  transition: color 0.2s ease-in-out;
+  margin-bottom: 0;
+}
+
+  
+.link_text {
+  position: relative;
+  display: inline-block;
+}
+
+.link_text::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.10em; 
+  width: 100%;
+  height: 1px;     
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 220ms ease 250ms; /* tweak delay on line here */
+  will-change: transform;
+}
+
+/* Trigger on hover/focus of the whole link */
+.link:hover .link_text::after,
+.link:focus-visible .link_text::after {
+  transform: scaleX(1);
+}

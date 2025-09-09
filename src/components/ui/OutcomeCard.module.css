@@ -1,0 +1,27 @@
+.outcome_card {
+  /* padding: 1.5rem; */
+}
+
+.outcome_title {
+  font-size: 1.4rem;
+  line-height: 1.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.outcome_description {
+  font-size: 1rem;
+  opacity: 0.66;
+}
+
+.icon_container {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 1rem;
+}
+
+.cls_1 {
+  opacity: 0.2;
+}
+.cls_2 {
+  fill: #efe9d5;
+}

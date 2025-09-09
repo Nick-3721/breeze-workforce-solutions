@@ -1,0 +1,42 @@
+.footer_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  width: 100%;
+  gap: 2rem;
+  padding: 3.5rem 0;
+}
+
+.footer_copyright {
+  justify-self: start;
+  p {
+    font-size: 0.75rem;
+    margin-bottom: 0.2rem;
+  }
+}
+
+.footer_links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1.75rem;
+}
+
+
+.logo_container {
+  display: inline-flex;
+  justify-self: start;
+}
+
+.logo_link {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  padding: 0;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.breeze_logo {
+  width: 14rem;
+  height: auto;
+} 

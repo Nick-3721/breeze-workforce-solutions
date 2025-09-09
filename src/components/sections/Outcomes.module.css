@@ -1,0 +1,14 @@
+.outcomes_container {
+  padding-bottom: 15rem;
+}
+
+.outcomes_text_container {
+  max-width: 66%;
+  margin-bottom: 2.5rem;
+}
+
+.outcome_card_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
