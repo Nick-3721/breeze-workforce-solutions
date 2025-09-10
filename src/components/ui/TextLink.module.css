@@ -1,6 +1,10 @@
 .link{
- overflow-x: hidden;  
- overflow-y: visible;
+  overflow-y: visible;
+  overflow-x: hidden;
+  display: inline-block;      /* shrink to content */
+  width: auto;                /* no forced track stretch */
+  justify-self: start;        /* in grid: prevent 1fr stretch */
+  align-self: start;
 }
 
 .link_wrapper {
@@ -8,7 +12,8 @@
   align-items: center;
   gap: 0.6rem;
   text-decoration: none;
-  padding: 0.1rem 0;
+  padding: 0;
+  width: fit-content; /* shrink to content so underline matches text width */
 }
 
 .arrow_wrapper {
@@ -41,24 +46,14 @@
 .link_text {
   position: relative;
   display: inline-block;
-}
-
-.link_text::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -0.10em; 
-  width: 100%;
-  height: 1px;     
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 220ms ease 250ms; /* tweak delay on line here */
-  will-change: transform;
+  width: fit-content;
+  /* underline via background; start anchored on right so it grows leftwards */
+  background: linear-gradient(currentColor, currentColor) right bottom / 0% 1px no-repeat;
+  transition: background-size 220ms ease 250ms; /* includes desired delay */
 }
 
 /* Trigger on hover/focus of the whole link */
-.link:hover .link_text::after,
-.link:focus-visible .link_text::after {
-  transform: scaleX(1);
+.link:hover .link_text,
+.link:focus-visible .link_text {
+  background-size: 100% 1px; /* expands from right to left */
 }
