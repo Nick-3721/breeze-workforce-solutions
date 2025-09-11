@@ -1,5 +1,5 @@
 import React from "react";
-import styles from "./OutComeCard.module.css";
+import styles from "./OutcomeCard.module.css";
 
 export default function OutcomeCard({ title, description }) {
   return (
