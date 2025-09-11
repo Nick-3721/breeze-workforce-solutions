@@ -6,27 +6,27 @@ const solutions = [
   {
     number: "1",
     title: "Centralised Booking",
-    text: "We streamline shift requests, availability tracking, and timesheet processing. That means less admin, improved fill rates, and fewer missed shifts.",
+    text: "We simplify shift requests, availability tracking, and timesheet management in one place. This reduces admin time, improves fill rates, and ensures better coordination across departments.",
   },
   {
     number: "2",
     title: "Compliance",
-    text: "We streamline shift requests, availability tracking, and timesheet processing. That means less admin, improved fill rates, and fewer missed shifts.",
+    text: "Our built-in compliance tools monitor training, DBS, right to work, and credential status in real time. You gain audit-ready records, reduced risk, and full peace of mind.",
   },
   {
     number: "3",
     title: "Integration",
-    text: "We streamline shift requests, availability tracking, and timesheet processing. That means less admin, improved fill rates, and fewer missed shifts.",
+    text: "Our solution is designed to work alongside your existing systems, processes, and tech stack. We adapt to your workflows to minimise disruption and support a smoother transition.",
   },
   {
     number: "4",
     title: "Direct Engagement",
-    text: "We streamline shift requests, availability tracking, and timesheet processing. That means less admin, improved fill rates, and fewer missed shifts.",
+    text: "We implement a compliant Direct Engagement model that removes VAT on candidate pay. This delivers immediate cost savings of up to 20% on eligible agency spend.",
   },
   {
     number: "5",
     title: "Strategic Workforce Support",
-    text: "We streamline shift requests, availability tracking, and timesheet processing. That means less admin, improved fill rates, and fewer missed shifts.",
+    text: "We work with you to build a safer, more sustainable staffing model that meets both short- and long-term needs. From demand forecasting to reducing agency dependency, we help you take control of your workforce strategy.",
   },
 ];
 

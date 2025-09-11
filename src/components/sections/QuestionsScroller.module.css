@@ -19,12 +19,11 @@
 }
 
 /* Absolute positions to mimic clustered layout around center */
-.pos1 { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.pos1 { position: absolute; top: 18%; left: 14%; }
 .pos2 { position: absolute; top: 38%; left: 8%; }
 .pos3 { position: absolute; top: 68%; left: 20%; }
-.pos4 { position: absolute; top: 18%; right: 12%; }
+.pos4 { position: absolute; top: 15%; right: 12%; }
 .pos5 { position: absolute; top: 38%; right: 8%; }
-.pos6 { position: absolute; top: 60%; right: 22%; }
-.pos7 { position: absolute; top: 18%; left: 14%; }
+.pos6 { position: absolute; top: 52%; left: 50%; transform: translate(-50%, -50%); }
 
 /* will-change removed to allow backdrop-filter to sample underlying content */

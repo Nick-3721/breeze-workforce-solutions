@@ -7,7 +7,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
-  margin-bottom: 20rem;
+  margin-bottom: 10rem;
 }
 
 .stats_grid {

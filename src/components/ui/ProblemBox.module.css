@@ -47,7 +47,9 @@
 
 .icon_outline {
   fill: rgba(255, 255, 255, 0);
-  stroke: var(--problem-box-icon-stroke, var(--color-beige));
+  stroke: var(--color-beige);
+  /* stroke: var(--problem-box-icon-stroke, var(--color-beige)); */
+  transition: all 0.6s ease-in-out;
 }
 .icon_fill {
   fill: #efe9d528;

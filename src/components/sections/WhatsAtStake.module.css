@@ -24,9 +24,16 @@
 }
 
 .problem_box_wrapper {
-  height: 100vh;
+  height: 40vh;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: opacity 0.5s ease;
+}
+
+.problem_box_wrapper:first-child {
+  margin-top: 80vh;
+}
+.problem_box_wrapper:last-child {
+  margin-bottom: 30vh;
 }

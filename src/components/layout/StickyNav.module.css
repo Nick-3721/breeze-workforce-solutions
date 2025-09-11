@@ -16,9 +16,9 @@
   li:hover {
     anchor-name: --hovered-link;
   }
-  /* li:hover a {
-    color: var(--color-dark-blue);
-  } */
+  li:hover a {
+    color: var(--color-yellow);
+  }
 
   &::before,
   &::after {

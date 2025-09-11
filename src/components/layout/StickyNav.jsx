@@ -1,13 +1,30 @@
 import React from "react";
 import styles from "./StickyNav.module.css";
 import { motion } from "framer-motion";
+import Button from "../ui/Button";
 
 export default function StickyNav() {
   return (
     <nav className={styles.sticky_nav}>
       <ul>
         <li>
-          <motion.a
+          <motion.span
+            href="#take-back-control"
+            whileHover="hovered"
+            whileTap="pressed"
+            variants={{
+              initial: { scale: 1 },
+              pressed: { scale: 0.98 },
+            }}
+          >
+            <Button
+              text="Take back control"
+              href="#take-back-control"
+              variant="transparent"
+              size="sm"
+            />
+          </motion.span>
+          {/* <motion.a
             href="#take-back-control"
             whileHover="hovered"
             whileTap="pressed"
@@ -17,7 +34,7 @@ export default function StickyNav() {
             }}
           >
             Take back control
-          </motion.a>
+          </motion.a> */}
         </li>
         <li>
           <motion.a
