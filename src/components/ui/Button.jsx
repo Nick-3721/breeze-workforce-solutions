@@ -1,10 +1,9 @@
 import React from "react";
 import styles from "./Button.module.css";
 import { motion } from "framer-motion";
+import { TRACKING_MAILTO } from "../../utils/constants";
 
-// Softer spring animation tuning:
-// - Slight bounce, readable motion
-// - Consistent physics across elements
+
 const STAGGER = 0.027;
 
 export default function Button({
@@ -15,12 +14,18 @@ export default function Button({
   variant,
   onClick,
   type,
+  size = "md",
+  className,
+  useTrackingMail,
 }) {
+
+  const mailToLink = useTrackingMail ? TRACKING_MAILTO : href;
+
   const buttonClass =
     variant === "transparent"
       ? styles.transparent_button
       : styles.yellow_button;
-  const isLink = Boolean(href);
+  const isLink = Boolean(mailToLink);
   const Component = isLink ? motion.a : motion.button;
 
   return (
@@ -28,10 +33,10 @@ export default function Button({
       initial="initial"
       whileHover="hovered"
       whileTap="pressed"
-      className={`${styles.flip_link} ${buttonClass}`}
+  className={`${styles.flip_link} ${buttonClass} ${size === "sm" ? styles.sm : ""} ${className || ""}`}
       {...(isLink
         ? {
-            href,
+            href: mailToLink,
             target: newTab ? "_blank" : undefined,
             rel: newTab ? "noopener noreferrer" : undefined,
           }
@@ -57,7 +62,7 @@ export default function Button({
                   className={styles.animated_words}
                   variants={{
                     initial: { y: 0 },
-                    hovered: { y: -20 },
+                    hovered: { y: -22 },
                   }}
                   transition={{
                     type: "spring",
@@ -84,7 +89,7 @@ export default function Button({
                 <motion.span
                   className={styles.animated_words}
                   variants={{
-                    initial: { y: 20 },
+                    initial: { y: 22 },
                     hovered: { y: 0 },
                   }}
                   transition={{

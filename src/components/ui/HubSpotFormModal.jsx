@@ -1,5 +1,6 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import styles from "./HubSpotFormModal.module.css";
 
 /*
   HubSpotFormModal
@@ -24,11 +25,13 @@ export default function HubSpotFormModal({
   portalId = DEFAULT_PORTAL_ID,
   formId = DEFAULT_FORM_ID,
   region = DEFAULT_REGION,
-  title = "Get in Touch"
+  title = "Making Complex NHS Staffing Simple",
+  body = "Discover the framework for streamlining vendor management, ensuring compliance, and achieving guaranteed 90% fill rates. Download our complete guide to learn how.",
 }) {
   const containerRef = useRef(null);
   const formRef = useRef(null);
   const createdRef = useRef(false); // internal guard
+  const [loading, setLoading] = useState(false);
 
   // Synchronous root creation so first render can portal
   if (typeof document !== 'undefined') {
@@ -45,7 +48,13 @@ export default function HubSpotFormModal({
   // Load & create form exactly once (first open)
   useEffect(() => {
     if (!isOpen) return; // defer until actually needed
-    if (createdRef.current || window.__hubspotModalFormCreated) return;
+    // If we've already created the form in this session or a prior one, ensure no spinner
+    if (createdRef.current || window.__hubspotModalFormCreated) {
+      setLoading(false);
+      return;
+    }
+
+    setLoading(true);
 
     let cancelled = false;
     const scriptId = 'hubspot-forms-script';
@@ -58,21 +67,27 @@ export default function HubSpotFormModal({
         if (formRef.current.querySelector('form')) {
           createdRef.current = true;
           window.__hubspotModalFormCreated = true;
+          setLoading(false);
           return;
         }
         window.hbspt.forms.create({
           portalId,
           formId,
           region,
-          target: '#hubspot-modal-form-target'
+          target: '#hubspot-modal-form-target',
+          onFormReady: () => {
+            if (cancelled) return;
+            createdRef.current = true;
+            window.__hubspotModalFormCreated = true;
+            setLoading(false);
+          }
         });
-        createdRef.current = true;
-        window.__hubspotModalFormCreated = true;
       } catch (err) {
         if (!window.__hubspotModalErrorOnce) {
           console.warn('HubSpot modal form error', err);
           window.__hubspotModalErrorOnce = true;
         }
+        setLoading(false);
       }
     };
 
@@ -98,8 +113,13 @@ export default function HubSpotFormModal({
         setTimeout(() => clearInterval(poll), 5000);
       }
     }
-    return () => { cancelled = true; };
+  return () => { cancelled = true; };
   }, [isOpen, portalId, formId, region]);
+
+  // Ensure loading clears when modal closes to avoid stale state surprises
+  useEffect(() => {
+    if (!isOpen) setLoading(false);
+  }, [isOpen]);
 
   // Focus & ESC only when open
 
@@ -130,65 +150,38 @@ export default function HubSpotFormModal({
       aria-modal={isOpen ? 'true' : undefined}
       aria-labelledby={isOpen ? 'hubspot-modal-title' : undefined}
       aria-hidden={!isOpen}
-      style={isOpen ? styles.backdrop : styles.backdropHidden}
+      className={isOpen ? styles.backdrop : styles.backdropHidden}
       onMouseDown={(e) => { if (isOpen && e.target === e.currentTarget) onClose?.(); }}
     >
-      <div style={styles.modal}>
-        <header style={styles.header}>
-          <h2 id="hubspot-modal-title" style={styles.title}>{title}</h2>
+      <div className={styles.modal}>
+        <header className={styles.header}>
+          <h2 id="hubspot-modal-title" className={styles.title}>{title}</h2>
           <button
             onClick={onClose}
             aria-label="Close"
             data-focus
-            style={styles.closeBtn}
-          >×
+            className={styles.closeBtn}
+            >×
           </button>
         </header>
-        <div ref={formRef} id="hubspot-modal-form-target" style={styles.formContainer} />
+        <p>{body}</p>
+        <div className={styles.formContainer} aria-busy={loading} aria-live="polite">
+          <div
+            ref={formRef}
+            id="hubspot-modal-form-target"
+            className={styles.formTarget}
+          />
+          {loading && (
+            <div className={styles.loaderOverlay}>
+              <div className={styles.loader}>
+                <div className={styles.spinner} aria-hidden="true" />
+                <span className={styles.srOnly}>Loading form…</span>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </div>,
     containerRef.current
   );
 }
-
-const styles = {
-  backdrop: {
-    position: 'fixed', inset: 0,
-    background: 'rgba(0,0,0,0.55)',
-    display: 'flex', alignItems: 'center', justifyContent: 'center',
-    padding: '2rem', zIndex: 1000
-  },
-  backdropHidden: {
-    position: 'fixed', inset: 0,
-    background: 'rgba(0,0,0,0.55)',
-    display: 'flex', alignItems: 'center', justifyContent: 'center',
-    padding: '2rem', zIndex: -1,
-    opacity: 0,
-    visibility: 'hidden',
-    pointerEvents: 'none'
-  },
-  modal: {
-    background: 'var(--color-dark-blue)',
-    border: '1px solid var(--color-blue-light)',
-    borderRadius: '8px',
-    width: 'min(640px, 100%)',
-    maxHeight: '90vh',
-    overflowY: 'auto',
-    boxShadow: '0 10px 40px -5px rgba(0,0,0,0.5)',
-    padding: '1.25rem 1.5rem 1.75rem'
-  },
-  header: {
-    display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-    marginBottom: '0.75rem'
-  },
-  title: {
-    fontSize: '1.25rem', margin: 0
-  },
-  closeBtn: {
-    background: 'none', border: 'none', color: 'var(--color-beige)',
-    fontSize: '1.75rem', lineHeight: 1, cursor: 'pointer', padding: '0 0.25rem'
-  },
-  formContainer: {
-    minHeight: '200px'
-  }
-};

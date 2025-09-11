@@ -10,7 +10,9 @@ export default function Hero() {
       <div className={styles.hero_content}>
         <div className="wrapper max-width-lg">
           <h1 className="centered-text">
-            Bringing a Breath of <span className="italic yellow">Fresh Air</span> to Workforce Management
+            Bringing a Breath of{" "}
+            <span className="italic yellow">Fresh Air</span> to Workforce
+            Management
           </h1>
           <h3 className={styles.hero_subtitle}>
             Breeze helps NHS Trusts take control of temporary staffing, cutting
@@ -20,7 +22,7 @@ export default function Hero() {
         <div className="button_wrapper">
           <Button
             text="Request Demo"
-            href="mailto:solutions@breezee.work"
+            useTrackingMail={true}
             newTab={true}
             showArrow={true}
           />
@@ -29,4 +31,3 @@ export default function Hero() {
     </section>
   );
 }
-0;

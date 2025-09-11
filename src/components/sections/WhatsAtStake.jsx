@@ -44,14 +44,14 @@ export default function WhatsAtStake() {
       const panels = gsap.utils.toArray(`.${styles.problem_box_wrapper}`);
       panels.forEach((panel, index) => {
         ScrollTrigger.create({
-            trigger: panel,
-            start: "top bottom",
-            end: "bottom top",
-            onEnter: () => setActivePanel(index),
-            onEnterBack: () => setActivePanel(index),
-            onLeave: () => setActivePanel(null),
-            onLeaveBack: () => setActivePanel(null),
-            // toggleClass: { targets: panel, className: styles.active },
+          trigger: panel,
+          start: "top bottom",
+          end: "bottom top",
+          onEnter: () => setActivePanel(index),
+          onEnterBack: () => setActivePanel(index),
+          onLeave: () => setActivePanel(null),
+          onLeaveBack: () => setActivePanel(null),
+          // toggleClass: { targets: panel, className: styles.active },
         });
       });
     }, component);
@@ -63,16 +63,14 @@ export default function WhatsAtStake() {
       <div className={styles.stake_grid_container} ref={component}>
         <div className={styles.text_container}>
           <SectionTitle title="How it works?" icon="gear" alignment="left" />
-          <h1 className={styles.heading}>
-            What’s at Stake If You Don’t Act?
-          </h1>
+          <h1 className={styles.heading}>What’s at Stake If You Don’t Act?</h1>
           <p>
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
             eiusmod tempor incididunt ut labore et dolore magna aliqua.
           </p>
           <Button
             text="Request Demo"
-            href="mailto:solutions@breezee.work"
+            useTrackingMail={true}
             newTab={true}
             showArrow={true}
           />

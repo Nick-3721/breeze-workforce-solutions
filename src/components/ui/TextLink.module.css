@@ -1,9 +1,9 @@
-.link{
+.link {
   overflow-y: visible;
   overflow-x: hidden;
-  display: inline-block;      /* shrink to content */
-  width: auto;                /* no forced track stretch */
-  justify-self: start;        /* in grid: prevent 1fr stretch */
+  display: inline-block; /* shrink to content */
+  width: auto; /* no forced track stretch */
+  justify-self: start; /* in grid: prevent 1fr stretch */
   align-self: start;
 }
 
@@ -31,29 +31,26 @@
 }
 
 .link_text {
-  color: var(--color-beige);
+  color: var(--color-beige-light);
   font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.4;
   text-decoration: none;
-  display: inline-flex;
   align-items: center;
-  transition: color 0.2s ease-in-out;
   margin-bottom: 0;
-}
-
-  
-.link_text {
   position: relative;
+  /* display: inline-flex; */
   display: inline-block;
   width: fit-content;
   /* underline via background; start anchored on right so it grows leftwards */
-  background: linear-gradient(currentColor, currentColor) right bottom / 0% 1px no-repeat;
-  transition: background-size 220ms ease 250ms; /* includes desired delay */
+  background: linear-gradient(currentColor, currentColor) right bottom / 0% 1px
+    no-repeat;
+  transition:  background-size 220ms ease 250ms; /* includes desired delay */
 }
 
 /* Trigger on hover/focus of the whole link */
 .link:hover .link_text,
 .link:focus-visible .link_text {
   background-size: 100% 1px; /* expands from right to left */
+  color: var(--color-beige);
 }

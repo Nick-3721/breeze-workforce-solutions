@@ -15,7 +15,7 @@ export default function CallToAction() {
           </p>
           <Button
             text="Learn More"
-            href="mailto:info@yourworld.com"
+            useTrackingMail={true}
             newTab={true}
             showArrow={true}
           />

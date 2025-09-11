@@ -24,7 +24,7 @@
 
 .yellow_button:hover {
   background-color: var(--color-dark-blue);
-  border: 1px solid var(--color-dark-blue);
+  /* border: 1px solid var(--color-dark-blue); */
 }
 
 .transparent_button:hover {
@@ -38,10 +38,26 @@
   align-items: center;
 }
 
+/* Small size variant */
+.sm .button_content {
+  padding: 0.4rem 0.8rem;
+}
+.sm .animated_words {
+  font-size: calc(var(--font-p) * 0.7);
+}
+.sm .animated_words_wrapper:last-child {
+  padding-right: 0.2em;
+}
+.sm .arrow_wrapper,
+.sm .transparent_button .arrow_wrapper {
+  width: 0.8rem;
+}
+
 .animated_words {
   display: inline-flex;
   align-items: center;
   font-size: var(--font-p);
+  /* font-size: 14px; */
 }
 
 .animated_words_wrapper {

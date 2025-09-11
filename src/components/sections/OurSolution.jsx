@@ -5,7 +5,7 @@ import Solutions from "./Solutions";
 
 export default function OurSolution() {
   return (
-    <section id="our-solution">
+    <section  id="staffing-safely" >
       <div className={styles.our_solution_blurb_container}>
         <SectionTitle title="Staffing Safely" icon="heart" />
         <div className="wrapper max-width-lg">

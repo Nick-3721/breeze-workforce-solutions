@@ -34,7 +34,7 @@ export default function Header() {
 
 
           {/* CHECK THIS LINK ADDRESS */}
-          <Button text="Request Demo" href="mailto:solutions@breezee.work" newTab={true} showArrow={true} />
+          <Button text="Request Demo" useTrackingMail={true} newTab={true} showArrow={true}  />
         </div>
       </div>
     </header>
