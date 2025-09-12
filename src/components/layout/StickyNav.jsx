@@ -1,29 +1,19 @@
 import React from "react";
-import styles from "./StickyNav.module.css";
 import { motion } from "framer-motion";
 import Button from "../ui/Button";
+import styles from "./StickyNav.module.css";
 
 export default function StickyNav() {
   return (
     <nav className={styles.sticky_nav}>
       <ul>
         <li>
-          <motion.span
+          <Button
+            text="Take back control"
             href="#take-back-control"
-            whileHover="hovered"
-            whileTap="pressed"
-            variants={{
-              initial: { scale: 1 },
-              pressed: { scale: 0.98 },
-            }}
-          >
-            <Button
-              text="Take back control"
-              href="#take-back-control"
-              variant="transparent"
-              size="sm"
+            variant="navButton"
+            size="sm"
             />
-          </motion.span>
           {/* <motion.a
             href="#take-back-control"
             whileHover="hovered"
@@ -37,9 +27,14 @@ export default function StickyNav() {
           </motion.a> */}
         </li>
         <li>
-          <motion.a
+          <Button
+            text="Staffing safely"
             href="#staffing-safely"
-            initial="initial"
+            variant="navButton"
+            size="sm"
+          />
+          {/* <motion.a
+            href="#staffing-safely"
             whileHover="hovered"
             whileTap="pressed"
             variants={{
@@ -48,20 +43,15 @@ export default function StickyNav() {
             }}
           >
             Staffing safely
-          </motion.a>
+          </motion.a> */}
         </li>
         <li>
-          <motion.a
+          <Button
+            text="How it works"
             href="#how-it-works"
-            whileHover="hovered"
-            whileTap="pressed"
-            variants={{
-              initial: { scale: 1 },
-              pressed: { scale: 0.98 },
-            }}
-          >
-            How it works
-          </motion.a>
+            variant="navButton"
+            size="sm"
+          />
         </li>
       </ul>
     </nav>

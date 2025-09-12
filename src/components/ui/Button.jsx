@@ -1,8 +1,7 @@
 import React from "react";
-import styles from "./Button.module.css";
 import { motion } from "framer-motion";
+import styles from "./Button.module.css";
 import { TRACKING_MAILTO } from "../../utils/constants";
-
 
 const STAGGER = 0.027;
 
@@ -18,12 +17,15 @@ export default function Button({
   className,
   useTrackingMail,
 }) {
-
   const mailToLink = useTrackingMail ? TRACKING_MAILTO : href;
+
+  const OFFSET = size === "sm" ? 20 : 22;
 
   const buttonClass =
     variant === "transparent"
       ? styles.transparent_button
+      : variant === "navButton"
+      ? styles.navButton
       : styles.yellow_button;
   const isLink = Boolean(mailToLink);
   const Component = isLink ? motion.a : motion.button;
@@ -33,7 +35,9 @@ export default function Button({
       initial="initial"
       whileHover="hovered"
       whileTap="pressed"
-  className={`${styles.flip_link} ${buttonClass} ${size === "sm" ? styles.sm : ""} ${className || ""}`}
+      className={`${styles.flip_link} ${buttonClass} ${
+        size === "sm" ? styles.sm : ""
+      } ${className || ""}`}
       {...(isLink
         ? {
             href: mailToLink,
@@ -44,7 +48,7 @@ export default function Button({
       onClick={onClick}
       variants={{
         initial: { scale: 1 },
-        pressed: { scale: 0.98 },
+        pressed: { scale: 0.96 },
       }}
       transition={{
         type: "spring",
@@ -62,7 +66,7 @@ export default function Button({
                   className={styles.animated_words}
                   variants={{
                     initial: { y: 0 },
-                    hovered: { y: -22 },
+                    hovered: { y: -OFFSET },  // This is for word revolving, not letter
                   }}
                   transition={{
                     type: "spring",
@@ -114,7 +118,7 @@ export default function Button({
             className={styles.arrow_wrapper}
             variants={{
               initial: { x: 0 },
-              hovered: { x: -6 },
+              hovered: { x: size === "sm" ? 4 : 6 },
             }}
             transition={{
               type: "spring",

@@ -2,8 +2,11 @@ import React from "react";
 import styles from "./Hero.module.css";
 import Button from "../ui/Button";
 import Waves from "../ui/Waves";
+import { useHubSpotModal } from "../../contexts/ModalContext";
 
 export default function Hero() {
+  const { openModal } = useHubSpotModal();
+
   return (
     <section className={styles.hero_section}>
       <Waves />
@@ -22,9 +25,9 @@ export default function Hero() {
         <div className="button_wrapper">
           <Button
             text="Request Demo"
-            useTrackingMail={true}
-            newTab={true}
+            newTab={false}
             showArrow={true}
+            onClick={() => openModal({ formType: "demo", title: "Request a Demo" })}  
           />
         </div>
       </div>

@@ -1,9 +1,7 @@
-import { useRef, useEffect, useState } from "react";
 import ScrollingLine from "./ScrollingLine";
 import styles from "./SideScroller.module.css";
-import { line } from "framer-motion/client";
 
-export default function LoopingCarousel() {
+export default function SideScroller() {
 
   const lineConfigs = [
     {
@@ -53,21 +51,20 @@ export default function LoopingCarousel() {
     },
   ];
 
-  const velocities = [0.8, 1.2, 0.9, 1.5, 1.1];
+  const velocities = [1, 0.8, 0.7, 1.2, 0.6];
 
   return (
     <div className={styles.carousel_wrapper}>
       {lineConfigs.map((lineConfig, index) => (
         <ScrollingLine
           key={index}
+          index={index}
           items={lineConfig.items}
           string={lineConfig.string}
-          // velocity={velocities[index % velocities.length]}
-          velocity={0.7}
+          velocity={velocities[index % velocities.length] * 2}
           direction={index % 2 === 0 ? "left" : "right"}
         />
       ))}
     </div>
   );
 }
-

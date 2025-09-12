@@ -4,35 +4,33 @@ import styles from "./Footer.module.css";
 import TextLink from "../ui/TextLink";
 import HubSpotFormModal from "../ui/HubSpotFormModal";
 import Button from "../ui/Button";
+import { useHubSpotModal } from "../../contexts/ModalContext";
 
 const getCurrentYear = () => new Date().getFullYear();
 const currentYear = getCurrentYear();
 
 export default function Footer() {
-  const [formOpen, setFormOpen] = useState(false);
+  const { openModal } = useHubSpotModal();
 
   return (
-    <>
-      <footer>
-        <div className="wrapper">
-          <div className={styles.footer_grid}>
-            <div className={styles.column}>
-              <a className={styles.logo_link} href="/">
-                <Logo className={styles.breeze_logo} />
-              </a>
-              <div className={styles.footer_copyright}>
-                <p className="bold">
-                  © {currentYear} Your World Recruitment Group Limited.
-                </p>
-                <p>
-                  Breeze WorkForce Solutions is part of The Your World Group
-                </p>
-              </div>
+    <footer>
+      <div className="wrapper">
+        <div className={styles.footer_grid}>
+          <div className={styles.column}>
+            <a className={styles.logo_link} href="/">
+              <Logo className={styles.breeze_logo} />
+            </a>
+            <div className={styles.footer_copyright}>
+              <p className="bold">
+                © {currentYear} Your World Recruitment Group Limited.
+              </p>
+              <p>Breeze WorkForce Solutions is part of The Your World Group</p>
             </div>
+          </div>
 
-            <div className={styles.column}>
-              <p className={styles.Column_title}>Legal</p>
-              <div className={styles.column_content}>
+          <div className={styles.column}>
+            <p className={styles.Column_title}>Legal</p>
+            <div className={styles.column_content}>
               <TextLink
                 text="Privacy Notice"
                 href="https://www.yourworldrecruitmentgroup.com/privacy-notice"
@@ -57,12 +55,12 @@ export default function Footer() {
                 text="Duty of Candour"
                 href="https://www.yourworld.com/public/frontend/assets/images/Duty-of-Candour-Annual-Report-2024.pdf"
               />
-              </div>
             </div>
+          </div>
 
-            <div className={styles.column}>
-              <p className={styles.Column_title}>Contact</p>
-              <div className={styles.column_content}>
+          <div className={styles.column}>
+            <p className={styles.Column_title}>Contact</p>
+            <div className={styles.column_content}>
               <TextLink text="020 7220 0811" href="tel:+442072220811" />
               <TextLink
                 text="solutions@breeze.work"
@@ -72,31 +70,22 @@ export default function Footer() {
                 text="LinkedIn"
                 href="https://www.linkedin.com/company/breeze-workforce-solutions/"
               />
-              </div>
-              <div className={styles.button_container}>
-                <Button
-                  text="Get Brochure"
-                  variant={"transparent"}
-                  showArrow={true}
-                  newTab={false}
-                  size="sm"
-                  onClick={() => setFormOpen(true)}
-                />
-              </div>
+            </div>
+            <div className={styles.button_container}>
+              <Button
+                text="Get Brochure"
+                variant={"transparent"}
+                showArrow={true}
+                newTab={false}
+                size="sm"
+                onClick={() =>
+                  openModal({ formType: "default", title: "Get Brochure" })
+                }
+              />
             </div>
           </div>
         </div>
-      </footer>
-        <HubSpotFormModal
-          isOpen={formOpen}
-          onClose={() => setFormOpen(false)}
-        />
-      {/* {formOpen && (
-        <HubSpotFormModal
-          isOpen={formOpen}
-          onClose={() => setFormOpen(false)}
-        />
-      )} */}
-    </>
+      </div>
+    </footer>
   );
 }

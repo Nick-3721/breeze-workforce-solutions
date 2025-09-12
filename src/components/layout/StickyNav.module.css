@@ -16,9 +16,9 @@
   li:hover {
     anchor-name: --hovered-link;
   }
-  li:hover a {
+  /* li:hover a {
     color: var(--color-yellow);
-  }
+  } */
 
   &::before,
   &::after {
@@ -106,9 +106,8 @@
 
   a {
     display: block;
-    padding: 0.5rem 1rem;
+    /* padding: 0.5rem 1rem; */
     text-decoration: none;
-    /* color: var(--color-dark-blue); */
     color: var(--color-beige);
   }
 }

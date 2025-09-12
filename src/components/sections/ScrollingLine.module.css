@@ -1,12 +1,36 @@
+.carousel_wrapper {
+  overflow: hidden;
+  width: 100%;
+}
+
 .carousel_container {
   display: flex;
-  white-space: nowrap;
+  width: max-content;
+  will-change: transform;
 }
 
 .carousel_item {
-  flex: 0 0 auto; /* prevent shrinking */
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1.5rem 0;
+}
+
+@keyframes scrollLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-33.33%);
+  }
+}
+
+@keyframes scrollRight {
+  0% {
+    transform: translateX(-33.33%);
+  }
+  100% {
+    transform: translateX(0);
+  }
 }
