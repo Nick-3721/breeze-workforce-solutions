@@ -72,6 +72,27 @@
 }
 
 /* .formTarget is used as a hook for HubSpot to mount the form. No CSS needed. */
+.formTarget {
+  width: 100%;
+  min-height: 200px;
+
+}
+
+
+/* Ensure HubSpot forms are visible */
+.formTarget :global(form) {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+}
+
+.formTarget :global(iframe) {
+  width: 100% !important;
+  min-height: 200px !important;
+  display: block !important;
+  visibility: visible !important;
+}
 
 /* Loading state */
 .loaderOverlay {

@@ -5,6 +5,7 @@
   width: auto; /* no forced track stretch */
   justify-self: start; /* in grid: prevent 1fr stretch */
   align-self: start;
+  padding-right: 1.25rem; /* Reserve space for arrow sliding in */
 }
 
 .link_wrapper {

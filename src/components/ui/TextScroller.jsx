@@ -6,7 +6,7 @@ export default function TextScroller({ value }) {
   const element = useRef(null);
   const { scrollYProgress } = useScroll({
     target: element,
-    offset: ["start 0.9", "start 0.25"],
+    offset: ["start 0.8", "start 0.25"],
   });
   useEffect(() => {
     scrollYProgress.on("change", (e) => console.log(e));

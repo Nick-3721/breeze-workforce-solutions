@@ -1,22 +1,29 @@
 .problem_box {
-  background-color: var(--problem-box-bg, var(--color-dark-blue));
-  color: var(--problem-box-color, var(--color-beige));
+  background-color: var(--color-beige-light);
+  color: var(--color-dark-blue);
   padding: 2rem;
   border: 1px solid var(--color-beige);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   margin: 1rem 0;
-  max-width: 50%;
+  max-width: 60%;
   margin: 0 auto;
+  scale: 0.75;
   transition: background-color 0.6s ease-in-out, color 0.6s ease-in-out,
     border 0.6s ease-in-out, color 0.6s ease-in-out, transform 0.6s ease-in-out,
-    border-radius 0.6s ease-in-out, padding 0.6s ease-in-out;
+    border-radius 0.3s ease-in-out, padding 0.6s ease-in-out,
+    scale 0.3s ease-in-out;
+}
+
+.problem_title {
+  color: var(--color-dark-blue);
+  transition: color 0.6s ease-in-out;
 }
 .problem_box.active {
+  scale: 1;
   background-color: var(--color-yellow);
   border: var(--color-yellow);
   color: var(--color-dark-blue) !important;
   border-radius: 2rem;
-  padding: 3.6rem;
+  /* padding: 3.6rem; */
 }
 
 .active .problem_title {
@@ -47,22 +54,27 @@
 
 .icon_outline {
   fill: rgba(255, 255, 255, 0);
-  stroke: var(--problem-box-icon-stroke, var(--color-beige));
+  stroke: var(--color-beige);
+  /* stroke: var(--problem-box-icon-stroke, var(--color-beige)); */
+  transition: all 0.6s ease-in-out;
 }
 .icon_fill {
   fill: #efe9d528;
+  fill: var(--color-yellow);
+  transition: all 0.6s ease-in-out;
 }
 
 .icon_exclamation {
-  fill: var(--problem-box-icon-fill, var(--color-beige));
+  fill: var(--color-beige);
+  transition: all 0.6s ease-in-out;
 }
 
 .active .icon_outline {
   stroke: var(--color-dark-blue);
 }
-.active .icon_fill {
+/* .active .icon_fill {
   fill: var(--color-yellow);
-}
+} */
 .active .icon_exclamation {
   fill: var(--color-dark-blue);
 }

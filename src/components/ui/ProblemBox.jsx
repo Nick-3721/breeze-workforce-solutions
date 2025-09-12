@@ -5,14 +5,14 @@ import styles from "./ProblemBox.module.css";
 export default function ProblemBox({ title, description, icon, isActive }) {
   const showIcon = icon ? true : false;
   const ref = useRef(null);
-  const isInView = useInView(ref, { amount: 0.3, once: false });
+  // const isInView = useInView(ref, { amount: 0.3, once: false });
 
   return (
     <motion.div
       ref={ref}
-      className={`${styles.problem_box} ${isInView ? styles.active : ""}`}
+      className={`${styles.problem_box} ${isActive ? styles.active : ""}`}
       initial={{ opacity: 0}}
-      animate={isInView ? { opacity: 1} : { opacity: 0.5}}
+      animate={isActive ? { opacity: 1} : { opacity: 0.5}}
       transition={{ duration: 0.2, delay: 0.6, ease: "easeInOut" }}
     >
       {showIcon && (

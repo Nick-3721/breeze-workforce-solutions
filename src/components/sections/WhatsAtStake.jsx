@@ -1,75 +1,71 @@
-import React, { useLayoutEffect, useRef, useState } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import styles from "./WhatsAtStake.module.css";
+import React, { useRef, useState } from "react";
+import { useScroll, useMotionValueEvent } from "framer-motion";
 import SectionTitle from "../ui/SectionTitle";
 import Button from "../ui/Button";
 import ProblemBox from "../ui/ProblemBox";
-
-gsap.registerPlugin(ScrollTrigger);
+import styles from "./WhatsAtStake.module.css";
 
 const problems = [
   {
     title: "Escalating agency and VAT costs",
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "Fragmented supply chains and manual booking processes lead to inflated staffing costs and missed savings opportunities. Without a streamlined model like Direct Engagement, Trusts continue to pay unnecessary VAT and duplicate supplier margins.",
     icon: true,
   },
   {
     title: "Increased risk of non-compliance",
     description:
-      "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+      "Disjointed processes make it harder to monitor credentials, right-to-work checks, and regulatory standards. This opens your organisation up to legal exposure, audit failures, and serious patient safety concerns.",
     icon: true,
   },
   {
     title: "Reputational damage from poor practices",
     description:
-      "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+      "Gaps in staffing, inconsistent agency processes, and low fill rates can erode public trust and damage CQC ratings. Reputational harm is difficult to repair—and often has long-term consequences for funding and partnerships.",
     icon: true,
   },
   {
     title: "Inability to attract and retain talent",
     description:
-      "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+      "Healthcare professionals are more likely to avoid organisations with poor onboarding, unclear shift allocations, or inconsistent communication. Without a strong workforce strategy, staff churn increases while engagement and morale decline.",
     icon: true,
   },
 ];
 
+function ProblemItem({ problem }) {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["center 0.70", "center 0.30"],
+  });
+  const [active, setActive] = useState(false);
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    setActive(v > 0 && v < 1);
+  });
+  return (
+    <div className={`${styles.problem_box_wrapper}`} ref={ref}>
+      <ProblemBox
+        title={problem.title}
+        description={problem.description}
+        icon={problem.icon}
+        isActive={active}
+      />
+    </div>
+  );
+}
+
 export default function WhatsAtStake() {
-  const component = useRef(null);
-  const [activePanel, setActivePanel] = useState(null);
-
-  useLayoutEffect(() => {
-    const ctx = gsap.context(() => {
-      const panels = gsap.utils.toArray(`.${styles.problem_box_wrapper}`);
-      panels.forEach((panel, index) => {
-        ScrollTrigger.create({
-          trigger: panel,
-          start: "top bottom",
-          end: "bottom top",
-          onEnter: () => setActivePanel(index),
-          onEnterBack: () => setActivePanel(index),
-          onLeave: () => setActivePanel(null),
-          onLeaveBack: () => setActivePanel(null),
-          // toggleClass: { targets: panel, className: styles.active },
-        });
-      });
-    }, component);
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section className="wrapper" id="how-it-works">
-      <div className={styles.stake_grid_container} ref={component}>
+      <div className={styles.stake_grid_container}>
         <div className={styles.text_container}>
           <SectionTitle title="How it works?" icon="gear" alignment="left" />
-          <h1 className={styles.heading}>What’s at Stake If You Don’t Act?</h1>
+          <h1 className={styles.heading}>What’s at Stake if You Don’t Act?</h1>
           <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            Without action, inefficiencies quickly turn into liabilities.
           </p>
           <Button
-            text="Request Demo"
+            text="Let's Talk Solutions"
             useTrackingMail={true}
             newTab={true}
             showArrow={true}
@@ -77,14 +73,7 @@ export default function WhatsAtStake() {
         </div>
         <div className={styles.problem_boxes_container}>
           {problems.map((problem, index) => (
-            <div className={styles.problem_box_wrapper} key={index}>
-              <ProblemBox
-                title={problem.title}
-                description={problem.description}
-                icon={problem.icon}
-                isActive={activePanel === index}
-              />
-            </div>
+            <ProblemItem key={index} problem={problem} />
           ))}
         </div>
       </div>

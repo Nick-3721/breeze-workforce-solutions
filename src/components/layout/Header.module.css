@@ -46,4 +46,5 @@
 .breeze_logo {
   width: 9rem;
   height: auto;
+  filter: drop-shadow(0 0 4px rgba(7, 6, 24, 0.8));
 } 

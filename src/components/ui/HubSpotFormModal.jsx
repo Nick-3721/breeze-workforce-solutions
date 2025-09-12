@@ -10,11 +10,25 @@ import styles from "./HubSpotFormModal.module.css";
     portalId (string) - default: 7341328
     formId (string) - required (defaults to extracted footer form)
     region (string) - default: na1
+    formType (string) - "default" or "secondary" - determines which form to show
 */
 
 const DEFAULT_PORTAL_ID = "7341328";
-const DEFAULT_FORM_ID = "bc9a7ed7-09a1-4d46-b359-1e126aeb4f56";
 const DEFAULT_REGION = "na1";
+
+// Form configurations
+const FORM_CONFIGS = {
+  default: {
+    formId: "bc9a7ed7-09a1-4d46-b359-1e126aeb4f56",
+    title: "Download Our Brochure",
+    // body: "Discover the framework for streamlining vendor management, ensuring compliance, and achieving guaranteed 90% fill rates."
+  },
+  secondary: {
+    formId: "ce90e4e9-fc3d-42eb-b82b-f9842b0ffada",
+    title: "Get Started Today",
+    // body: "Contact us to learn more about our workforce solutions and how we can help streamline your staffing needs."
+  }
+};
 
 // Persist a single root across mounts to avoid re-init churn
 let hubspotModalRoot = null;
@@ -23,15 +37,29 @@ export default function HubSpotFormModal({
   isOpen,
   onClose,
   portalId = DEFAULT_PORTAL_ID,
-  formId = DEFAULT_FORM_ID,
+  formId,
   region = DEFAULT_REGION,
-  title = "Making Complex NHS Staffing Simple",
-  body = "Discover the framework for streamlining vendor management, ensuring compliance, and achieving guaranteed 90% fill rates. Download our complete guide to learn how.",
+  formType = "default",
+  title,
+  body,
 }) {
+  // Get form configuration based on formType
+  const formConfig = FORM_CONFIGS[formType] || FORM_CONFIGS.default;
+  
+  // Use provided props or fall back to form config
+  const finalFormId = formId || formConfig.formId;
+  const finalTitle = title || formConfig.title;
+  // const finalBody = body || formConfig.body;
+  
+  // Create unique target ID for this modal instance
+  const targetId = `hubspot-modal-form-target-${formType}-${finalFormId}`;
+  const targetSelector = `#${targetId}`;
+  
   const containerRef = useRef(null);
   const formRef = useRef(null);
   const createdRef = useRef(false); // internal guard
   const [loading, setLoading] = useState(false);
+  const [currentFormId, setCurrentFormId] = useState(null); // Track which form is currently loaded
 
   // Synchronous root creation so first render can portal
   if (typeof document !== 'undefined') {
@@ -48,8 +76,12 @@ export default function HubSpotFormModal({
   // Load & create form exactly once (first open)
   useEffect(() => {
     if (!isOpen) return; // defer until actually needed
-    // If we've already created the form in this session or a prior one, ensure no spinner
-    if (createdRef.current || window.__hubspotModalFormCreated) {
+    
+    // If we're trying to load a different form than what's currently loaded, force recreation
+    const needsRecreation = currentFormId && currentFormId !== finalFormId;
+    
+    // If we've already created this specific form and don't need recreation, ensure no spinner
+    if (!needsRecreation && createdRef.current && currentFormId === finalFormId) {
       setLoading(false);
       return;
     }
@@ -64,29 +96,43 @@ export default function HubSpotFormModal({
       try {
         if (!window.hbspt) return;
         if (!formRef.current) return;
-        if (formRef.current.querySelector('form')) {
-          createdRef.current = true;
-          window.__hubspotModalFormCreated = true;
-          setLoading(false);
-          return;
+        
+        // Always clear the target container before creating a new form
+        const target = formRef.current;
+        if (target) {
+          target.innerHTML = '';
         }
+        
+        // console.log('Creating HubSpot form with ID:', finalFormId); // Debug log
+        
         window.hbspt.forms.create({
           portalId,
-          formId,
+          formId: finalFormId,
           region,
-          target: '#hubspot-modal-form-target',
+          target: targetSelector,
           onFormReady: () => {
             if (cancelled) return;
+            // console.log('HubSpot form ready:', finalFormId);
+            
+            // Check if form loaded as iframe (which is normal for HubSpot)
+            const iframe = formRef.current?.querySelector('iframe');
+            if (iframe) {
+              // console.log('HubSpot iframe form loaded successfully');
+              // Ensure iframe is visible
+              iframe.style.display = 'block';
+              iframe.style.visibility = 'visible';
+            }
+            
             createdRef.current = true;
-            window.__hubspotModalFormCreated = true;
+            setCurrentFormId(finalFormId);
             setLoading(false);
+          },
+          onFormSubmit: () => {
+            // console.log('Form submitted:', finalFormId); // Debug log
           }
         });
       } catch (err) {
-        if (!window.__hubspotModalErrorOnce) {
-          console.warn('HubSpot modal form error', err);
-          window.__hubspotModalErrorOnce = true;
-        }
+        console.error('HubSpot modal form error', err);
         setLoading(false);
       }
     };
@@ -104,17 +150,46 @@ export default function HubSpotFormModal({
         script.onerror = (e) => console.error('Failed to load HubSpot script', e);
         document.body.appendChild(script);
       } else {
-        const poll = setInterval(() => {
-          if (window.hbspt) {
+        // Script exists but might not be loaded yet
+        if (window.hbspt) {
+          create();
+        } else {
+          // Safer polling with cleanup
+          let pollCount = 0;
+          const maxPolls = 33; // 5 seconds at 150ms intervals
+          
+          const poll = setInterval(() => {
+            pollCount++;
+            if (window.hbspt || cancelled || pollCount >= maxPolls) {
+              clearInterval(poll);
+              if (window.hbspt && !cancelled) {
+                create();
+              }
+            }
+          }, 150);
+          
+          // Store the interval ID for cleanup
+          return () => {
             clearInterval(poll);
-            create();
-          }
-        }, 150);
-        setTimeout(() => clearInterval(poll), 5000);
+            cancelled = true;
+          };
+        }
       }
     }
-  return () => { cancelled = true; };
-  }, [isOpen, portalId, formId, region]);
+    
+    return () => { 
+      cancelled = true; 
+    };
+  }, [isOpen, portalId, finalFormId, region, targetSelector]);
+
+  // Reset form creation flag when form type changes
+  useEffect(() => {
+    if (currentFormId && currentFormId !== finalFormId) {
+      // console.log('Form ID changed, resetting:', currentFormId, '->', finalFormId); // Debug log
+      createdRef.current = false;
+      setCurrentFormId(null);
+    }
+  }, [finalFormId, currentFormId]);
 
   // Ensure loading clears when modal closes to avoid stale state surprises
   useEffect(() => {
@@ -125,20 +200,38 @@ export default function HubSpotFormModal({
 
   useEffect(() => {
     if (!isOpen) return;
-    const onKey = (e) => { if (e.key === 'Escape') onClose?.(); };
+    
+    const onKey = (e) => { 
+      if (e.key === 'Escape') {
+        try {
+          onClose?.();
+        } catch (error) {
+          console.warn('Error closing modal:', error);
+        }
+      }
+    };
+    
     window.addEventListener('keydown', onKey);
-    // Basic focus management
-    const prev = document.activeElement;
-    // Focus first focusable inside modal
+    
+    // Improved focus management with better error handling
     requestAnimationFrame(() => {
-      const first = containerRef.current?.querySelector('[data-focus]');
-      if (first && typeof first.focus === 'function') {
-        try { first.focus({ preventScroll: true }); } catch {}
+      try {
+        const first = containerRef.current?.querySelector('[data-focus]');
+        if (first && typeof first.focus === 'function') {
+          first.focus({ preventScroll: true });
+        }
+      } catch (error) {
+        // Silently handle focus errors - they're not critical
+        console.debug('Focus management error (non-critical):', error);
       }
     });
+    
     return () => {
-      window.removeEventListener('keydown', onKey);
-      // Focus restore temporarily disabled to test SES error source
+      try {
+        window.removeEventListener('keydown', onKey);
+      } catch (error) {
+        console.warn('Error removing event listener:', error);
+      }
     };
   }, [isOpen, onClose]);
 
@@ -155,7 +248,7 @@ export default function HubSpotFormModal({
     >
       <div className={styles.modal}>
         <header className={styles.header}>
-          <h2 id="hubspot-modal-title" className={styles.title}>{title}</h2>
+          <h2 id="hubspot-modal-title" className={styles.title}>{finalTitle}</h2>
           <button
             onClick={onClose}
             aria-label="Close"
@@ -164,11 +257,11 @@ export default function HubSpotFormModal({
             >×
           </button>
         </header>
-        <p>{body}</p>
+        {/* <p>{finalBody}</p> */}
         <div className={styles.formContainer} aria-busy={loading} aria-live="polite">
           <div
             ref={formRef}
-            id="hubspot-modal-form-target"
+            id={targetId}
             className={styles.formTarget}
           />
           {loading && (
