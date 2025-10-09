@@ -1,9 +1,9 @@
 import React from "react";
 import { motion } from "framer-motion";
 import Button from "../ui/Button";
-import styles from "./StickyNav.module.css";
+import styles from "./Nav.module.css";
 
-export default function StickyNav() {
+export default function Nav() {
   return (
     <nav className={styles.sticky_nav}>
       <ul>
