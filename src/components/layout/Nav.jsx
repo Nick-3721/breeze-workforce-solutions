@@ -14,17 +14,6 @@ export default function Nav() {
             variant="navButton"
             size="sm"
             />
-          {/* <motion.a
-            href="#take-back-control"
-            whileHover="hovered"
-            whileTap="pressed"
-            variants={{
-              initial: { scale: 1 },
-              pressed: { scale: 0.98 },
-            }}
-          >
-            Take back control
-          </motion.a> */}
         </li>
         <li>
           <Button
@@ -33,17 +22,6 @@ export default function Nav() {
             variant="navButton"
             size="sm"
           />
-          {/* <motion.a
-            href="#staffing-safely"
-            whileHover="hovered"
-            whileTap="pressed"
-            variants={{
-              initial: { scale: 1 },
-              pressed: { scale: 0.98 },
-            }}
-          >
-            Staffing safely
-          </motion.a> */}
         </li>
         <li>
           <Button

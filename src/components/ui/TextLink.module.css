@@ -5,6 +5,7 @@
   width: auto; /* no forced track stretch */
   justify-self: start; /* in grid: prevent 1fr stretch */
   align-self: start;
+  cursor: pointer;
   padding-right: 1.25rem; /* Reserve space for arrow sliding in */
 }
 
@@ -47,6 +48,10 @@
   background: linear-gradient(currentColor, currentColor) right bottom / 0% 1px
     no-repeat;
   transition:  background-size 220ms ease 250ms; /* includes desired delay */
+}
+
+.large {
+  font-size: 1.5rem;
 }
 
 /* Trigger on hover/focus of the whole link */
