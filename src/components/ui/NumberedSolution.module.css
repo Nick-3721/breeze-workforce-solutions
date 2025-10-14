@@ -17,7 +17,7 @@ p {
 
 .solution_grid {
   display: grid;
-  grid-template-columns: 1fr 3fr;
+  grid-template-columns: 1fr 2fr;
   gap: 1rem;
   align-items: center;
   justify-content: center;
@@ -76,4 +76,26 @@ p {
 }
 .image5 {
   object-position: center bottom; /* Aligns to the very bottom */
+}
+
+@media screen and (max-width: 550px) {
+  .solution_grid {
+    grid-template-columns: 1fr;
+    /* text-align: center; */
+    gap: 0.5rem;
+  }
+  .number {
+    line-height: normal;
+    margin-bottom: 1rem;
+  }
+}
+
+@media screen and (max-width: 425px) {
+  .number {
+    font-size: 4.5rem;
+  }
+  .title {
+    margin-bottom: 0.5rem;
+  }
+  
 }

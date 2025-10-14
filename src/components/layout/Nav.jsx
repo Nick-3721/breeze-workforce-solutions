@@ -1,9 +1,9 @@
 import React from "react";
 import { motion } from "framer-motion";
 import Button from "../ui/Button";
-import styles from "./StickyNav.module.css";
+import styles from "./Nav.module.css";
 
-export default function StickyNav() {
+export default function Nav() {
   return (
     <nav className={styles.sticky_nav}>
       <ul>
@@ -14,17 +14,6 @@ export default function StickyNav() {
             variant="navButton"
             size="sm"
             />
-          {/* <motion.a
-            href="#take-back-control"
-            whileHover="hovered"
-            whileTap="pressed"
-            variants={{
-              initial: { scale: 1 },
-              pressed: { scale: 0.98 },
-            }}
-          >
-            Take back control
-          </motion.a> */}
         </li>
         <li>
           <Button
@@ -33,17 +22,6 @@ export default function StickyNav() {
             variant="navButton"
             size="sm"
           />
-          {/* <motion.a
-            href="#staffing-safely"
-            whileHover="hovered"
-            whileTap="pressed"
-            variants={{
-              initial: { scale: 1 },
-              pressed: { scale: 0.98 },
-            }}
-          >
-            Staffing safely
-          </motion.a> */}
         </li>
         <li>
           <Button

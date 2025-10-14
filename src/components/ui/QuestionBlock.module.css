@@ -1,5 +1,6 @@
 .question_block{
-  max-width: 300px;
+  /* max-width: 300px; */
+  width: clamp(200px, 30vw, 300px);
   align-items: center;
   text-align: center;
   -webkit-backdrop-filter: blur(6px);
@@ -12,15 +13,17 @@
 }
 
 .question {
-  font-size: 22px;
+  font-size: 1.25rem;
   color: var(--color-beige);
   margin: 0;
 }
 
-/* .box {
-  background: #333;
-  padding: 1.5rem 2rem;
-  border-radius: 12px;
-  font-size: 1.1rem;
-  will-change: transform, opacity;
-} */
+
+@media (max-width: 650px) {
+  .question_block{
+    padding: 0.75rem;
+  }
+  .question {
+    font-size: 1rem;
+  }
+} 

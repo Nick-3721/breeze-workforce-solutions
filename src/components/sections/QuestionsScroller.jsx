@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import QuestionBlock from "../ui/QuestionBlock"; // your component
+import QuestionBlock from "../ui/QuestionBlock";
 import styles from "./QuestionsScroller.module.css";
 
 gsap.registerPlugin(ScrollTrigger);

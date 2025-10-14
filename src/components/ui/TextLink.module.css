@@ -5,6 +5,7 @@
   width: auto; /* no forced track stretch */
   justify-self: start; /* in grid: prevent 1fr stretch */
   align-self: start;
+  cursor: pointer;
   padding-right: 1.25rem; /* Reserve space for arrow sliding in */
 }
 
@@ -49,9 +50,19 @@
   transition:  background-size 220ms ease 250ms; /* includes desired delay */
 }
 
+.large {
+  font-size: 1.5rem;
+}
+
 /* Trigger on hover/focus of the whole link */
 .link:hover .link_text,
 .link:focus-visible .link_text {
   background-size: 100% 1px; /* expands from right to left */
   color: var(--color-beige);
+}
+
+@media screen and (max-width: 500px) {
+  .large {
+    font-size: 1.2rem;
+  }
 }

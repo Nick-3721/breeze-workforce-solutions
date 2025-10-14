@@ -21,7 +21,7 @@ const problems = [
   {
     title: "Reputational damage from poor practices",
     description:
-      "Gaps in staffing, inconsistent agency processes, and low fill rates can erode public trust and damage CQC ratings. Reputational harm is difficult to repair—and often has long-term consequences for funding and partnerships.",
+      "Gaps in staffing, inconsistent agency processes, and low fill rates can erode public trust and damage CQC ratings. Reputational harm is difficult to repair and often has long-term consequences for funding and partnerships.",
     icon: true,
   },
   {
@@ -59,8 +59,10 @@ export default function WhatsAtStake() {
     <section className="wrapper" id="how-it-works">
       <div className={styles.stake_grid_container}>
         <div className={styles.text_container}>
-          <SectionTitle title="How it works?" icon="gear" alignment="left" />
-          <h1 className={styles.heading}>What’s at Stake if You Don’t Act?</h1>
+          <span className={styles.pill_alignment}>
+            <SectionTitle title="How it works?" icon="gear" alignment="left" />
+          </span>
+          <h2 className={`${styles.heading} h1`}>What’s at Stake if You Don’t Act?</h2>
           <p>
             Without action, inefficiencies quickly turn into liabilities.
           </p>

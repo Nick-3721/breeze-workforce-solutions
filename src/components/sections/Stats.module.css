@@ -7,12 +7,12 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
-  margin-bottom: 10rem;
+  margin-bottom: 8rem;
 }
 
 .stats_grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr); /* Example: 3 columns */
+  grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
 }
 
@@ -23,18 +23,42 @@
 }
 
 .stat1 {
-  justify-self: start; 
+  justify-self: start;
   align-self: start;
 }
 
 .stat2 {
-  justify-self: center; 
+  justify-self: center;
   align-items: center;
-  max-width: 50%;   /* This will be a bitch to make responsive */
   text-align: center;
 }
 
 .stat3 {
-  justify-self: end; 
+  justify-self: end;
   align-items: end;
+}
+
+.stat_title {
+  max-width: 300px;
+}
+
+@media screen and (max-width: 650px) {
+  .scroller_container {
+    margin: 8rem 0;
+  }
+
+  .number_container {
+    grid-template-columns: 1fr;
+    gap: 8rem;
+    margin-bottom: 6rem;
+  }
+  
+  .stat1,
+  .stat2,
+  .stat3 {
+    justify-self: center;
+    align-items: center;
+    max-width: clamp(300px, 50%, 100%);
+    text-align: center;
+  }
 }

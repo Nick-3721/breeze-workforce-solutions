@@ -4,7 +4,7 @@ import styles from "./NumberCounter.module.css";
 
 export default function NumberCounter({ from, to, prefix, suffix}) {
   const numberRef = useRef();
-  const isInView = useInView(numberRef, { once: true }); 
+  const isInView = useInView(numberRef, { once: false }); 
   const [value, setValue] = React.useState(from);
 
   useEffect(() => {

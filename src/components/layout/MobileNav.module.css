@@ -1,0 +1,30 @@
+.mobile_nav_container {
+  position: absolute;           /* anchored to .mobile_controls */
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(90vw, 284px);
+  z-index: 90;
+  display: block;
+}
+
+.mobile_nav {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  align-items: flex-start;
+  background: rgba(0, 25, 80, 0.1);
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  z-index: 90;
+}
+
+.mobile_nav_list {
+  gap: 1rem 0;
+  display: flex;
+  flex-direction: column;
+}

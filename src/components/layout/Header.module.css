@@ -47,4 +47,32 @@
   width: 9rem;
   height: auto;
   filter: drop-shadow(0 0 4px rgba(7, 6, 24, 0.8));
-} 
+}
+
+.mobile_controls {
+  position: relative;            /* anchor for the dropdown */
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (max-width: 831px) {
+  .header_grid {
+    gap: 1rem;
+  }
+  .btn_wrapper {
+    margin-left: auto;
+  }
+}
+
+
+@media (max-width: 500px) {
+  .header_grid {
+    gap: 1rem;
+  }
+  .btn_wrapper {
+   display: none;
+  }
+  .header_grid {
+    grid-template-columns: auto auto;
+  }
+}

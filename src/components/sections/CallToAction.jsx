@@ -11,7 +11,7 @@ export default function CallToAction() {
     <section className={styles.c2a_section}>
       <div className={styles.content}>
         <div className="wrapper">
-          <h1>Ready to Take Control</h1>
+          <h2 className="h1">Ready to Take Control</h2>
           <p>
             Let’s talk about how Breeze can help you transform your approach to
             temporary staffing.

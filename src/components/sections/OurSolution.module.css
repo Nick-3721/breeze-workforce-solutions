@@ -1,6 +1,29 @@
 .our_solution_blurb_container {
   margin-bottom: 8rem;
-  p {
-    margin-bottom: 0;
+}
+
+/* Avoid CSS nesting in plain .css; use a descendant selector */
+.our_solution_blurb_container p {
+  margin-bottom: 0;
+}
+
+
+.break_text {
+  /* Keep inline by default (valid inside <p>) */
+  display: block;
+}
+
+
+@media (max-width: 650px) {
+  .our_solution_blurb_container {
+    margin-bottom: 4rem;
+  }
+  .break_text {
+    display: inline;
+  }
+  .break_text::before {
+    content: " ";
+    display: inline;  
+    width: 0.5rem;  
   }
 }
