@@ -12,15 +12,17 @@
 
   /* Typography */
   --raleway: "Raleway", sans-serif;
-  --font-h1: 3.25rem;   /* 52px */
-  --font-h2: 2.5rem;    /* 40px */
-  --font-h3: 1.5rem;    /* 24px */
-  --font-h4: 1.125rem;  /* 18px */
-  --font-h5: 1rem;      /* 16px */
-  --font-p: 1.125rem;   /* 18px */
+
+  --font-h1: clamp(2.5rem, 1.25rem + 3vw, 3.25rem);   /* 36px → 52px */
+  --font-h2: clamp(1.75rem, 1.1rem + 2vw, 2.5rem);     /* 28px → 40px */
+  --font-h3: clamp(1.25rem, 1rem + 1.2vw, 1.5rem);     /* 20px → 24px */
+  --font-h4: clamp(1rem, 0.95rem + 0.4vw, 1.125rem);   /* 16px → 18px */
+  --font-h5: 1rem;                                     /* fixed 16px */
+  --font-p: clamp(1rem, 0.9rem + 0.4vw, 1.125rem);     /* 16px → 18px */
+
 
   /* Utility */
-  --wrapper: clamp(1.5rem, 4vw, 3rem)
+  --wrapper: clamp(1.1rem, 4vw, 3rem)
 } 
 
 /* Scroller */
@@ -121,6 +123,13 @@ h5 {
   margin-bottom: 0.5rem;
 }
 
+.h1 {
+  font-size: var(--font-h1);
+  font-weight: 700;
+  color: var(--color-beige);
+  line-height: 1.2;
+  margin-bottom: 2rem;
+}
 
 p  { 
   font-size: var(--font-p); 

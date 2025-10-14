@@ -37,3 +37,53 @@
 .problem_box_wrapper:last-child {
   margin-bottom: 30vh;
 }
+
+
+@media (max-width: 550px) {
+  .stake_grid_container {
+    grid-template-columns: 1fr; 
+    gap: 1.5rem;
+    margin-bottom: 8rem;
+  }
+
+  .text_container {
+    position: static; 
+    height: auto;
+    padding-top: 1rem;
+    margin-bottom: 3rem;
+    align-items: center;
+    text-align: center;
+  }
+
+  .problem_boxes_container {
+    gap: 1.5rem;
+  }
+
+  .problem_box_wrapper {
+    height: auto;        
+    min-height: 360px;   
+  }
+
+  .problem_box_wrapper:first-child {
+    margin-top: 0;       
+  }
+  .problem_box_wrapper:last-child {
+    margin-bottom: 0;
+  }
+
+  .stake_grid_container {
+    gap: 1.25rem;
+    margin-bottom: 6rem;
+  }
+
+  .problem_boxes_container {
+    gap: 1.25rem;
+  }
+
+  .problem_box_wrapper {
+    min-height: 320px; 
+  }
+  .pill_alignment {
+    margin: 0 auto;
+  }
+}

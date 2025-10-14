@@ -2,7 +2,7 @@
   position: absolute;           /* anchored to .mobile_controls */
   top: calc(100% + 8px);
   right: 0;
-  width: min(90vw, 330px);
+  width: min(90vw, 284px);
   z-index: 90;
   display: block;
 }

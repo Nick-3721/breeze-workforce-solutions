@@ -60,3 +60,9 @@
   background-size: 100% 1px; /* expands from right to left */
   color: var(--color-beige);
 }
+
+@media screen and (max-width: 500px) {
+  .large {
+    font-size: 1.2rem;
+  }
+}

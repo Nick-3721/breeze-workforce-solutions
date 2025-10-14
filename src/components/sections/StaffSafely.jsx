@@ -6,9 +6,9 @@ export default function StaffSafely() {
   return (
     <section className={styles.staff_safely_section}>
       <div className={`wrapper max-width-md ${styles.contentWrapper}`}>
-        <h1 className="centered-text">
+        <h2 className="h1 centered-text">
           The Pressure to <span className="yellow italic">Staff Safely</span> Has Never Been Higher
-        </h1>
+        </h2>
         <h5 className="uppercase centered-text">
           Together we can uncover the solutions
         </h5>

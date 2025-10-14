@@ -28,3 +28,11 @@
   background-color: #fff;
   margin: 4px;
 }
+
+
+@media (max-width: 500px) {
+  .burger_button {
+    margin: 0 0 0 auto;
+  }
+
+}

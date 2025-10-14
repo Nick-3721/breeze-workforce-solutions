@@ -1,10 +1,9 @@
 .scrollSection {
-  height: 100vh;            /* full screen */
-  overflow: hidden;         /* hide boxes as they leave */
+  height: 100vh;
+  overflow: hidden;
   position: relative;
   background: transparent;
   color: inherit;
-  /* z-index: 2;  */
 }
 
 .boxes {
@@ -18,12 +17,19 @@
   z-index: 2; 
 }
 
-/* Absolute positions to mimic clustered layout around center */
-.pos1 { position: absolute; top: 18%; left: 14%; }
-.pos2 { position: absolute; top: 38%; left: 8%; }
-.pos3 { position: absolute; top: 68%; left: 20%; }
-.pos4 { position: absolute; top: 15%; right: 12%; }
-.pos5 { position: absolute; top: 38%; right: 8%; }
-.pos6 { position: absolute; top: 52%; left: 50%; transform: translate(-50%, -50%); }
+.pos1 { z-index: 7; position: absolute; top: 18%; left: 14%; }
+.pos2 { z-index: 6; position: absolute; top: 38%; left: 8%; }
+.pos3 { z-index: 5; position: absolute; top: 68%; left: 20%; }
+.pos4 { z-index: 4; position: absolute; top: 15%; right: 12%; }
+.pos5 { z-index: 3; position: absolute; top: 38%; right: 8%; }
+.pos6 { z-index: 2; position: absolute; top: 52%; left: 50%; transform: translate(-50%, -50%); }
 
-/* will-change removed to allow backdrop-filter to sample underlying content */
+
+@media (max-width: 520px) {
+  .pos1 { top: 20%; left: 18%; }   
+  .pos2 { top: 40%; left: 12%; }   
+  .pos3 { top: 66%; left: 22%; }   
+  .pos4 { top: 18%; right: 16%; }  
+  .pos5 { top: 40%; right: 12%; }  
+  .pos6 { top: 52%; left: 50%; transform: translate(-50%, -50%); }
+}

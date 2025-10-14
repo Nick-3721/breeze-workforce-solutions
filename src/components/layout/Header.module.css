@@ -63,3 +63,16 @@
     margin-left: auto;
   }
 }
+
+
+@media (max-width: 500px) {
+  .header_grid {
+    gap: 1rem;
+  }
+  .btn_wrapper {
+   display: none;
+  }
+  .header_grid {
+    grid-template-columns: auto auto;
+  }
+}

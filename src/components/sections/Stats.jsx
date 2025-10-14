@@ -16,15 +16,15 @@ export default function Stats() {
         <div className={styles.number_container}>
           <div className={`${styles.stat_block} ${styles.stat1}`}>
             <NumberCounter from={0} to={12} suffix={"%"} prefix={""} />
-            <p>Savings on Procurement</p>
+            <p className={styles.stat_title}>Savings on Procurement</p>
           </div>
           <div className={`${styles.stat_block} ${styles.stat2}`}>
             <NumberCounter from={0} to={30} suffix={"%"} prefix={""} />
-            <p>Improvement on Regulatory Compliance</p>
+            <p className={styles.stat_title}>Improvement on Regulatory Compliance</p>
           </div>
           <div className={`${styles.stat_block} ${styles.stat3}`}>
             <NumberCounter from={0} to={90} suffix={"%"} prefix={""} />
-            <p>Guaranteed Fill Rates</p>
+            <p className={styles.stat_title}>Guaranteed Fill Rates</p>
           </div>
         </div>
       </div>

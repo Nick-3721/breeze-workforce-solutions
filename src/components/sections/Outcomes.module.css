@@ -3,7 +3,7 @@
 }
 
 .outcomes_text_container {
-  max-width: 66%;
+  max-width: clamp(500px, 50%, 700px);
   margin-bottom: 2.5rem;
 }
 
@@ -11,4 +11,19 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 2rem;
+}
+
+
+@media screen and (max-width: 650px) {
+  .outcomes_text_container {
+    margin-bottom: 4rem;
+    max-width: 100%;
+  }
+  .outcomes_container {
+    padding-bottom: 8rem;
+  }
+  .outcome_card_grid {
+    grid-template-columns: 1fr;
+    gap: 5rem;
+  }
 }

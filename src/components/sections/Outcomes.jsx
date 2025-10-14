@@ -56,7 +56,7 @@ export default function Outcomes() {
   return (
     <section className={`${styles.outcomes_container} wrapper`}>
       <div className={styles.outcomes_text_container}>
-        <h1>Our Outcomes</h1>
+        <h2 className="h1">Our Outcomes</h2>
         <p>
           Breeze Workforce helps NHS Trusts achieve safer staffing, stronger
           compliance, and better value from their temporary workforce. Our model
